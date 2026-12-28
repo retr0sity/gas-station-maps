@@ -134,6 +134,34 @@
         .leaflet-popup-content {
             width: 300px !important;
         }
+
+        /* On a phone the numbers come under the map instead of next to it */
+        @media (max-width: 767px) {
+            #map-canvas {
+                width: 100%;
+                height: 65%;
+            }
+
+            #summary-data {
+                width: 100%;
+                height: auto;
+                margin-top: 0;
+            }
+
+            body {
+                display: flex;
+                flex-direction: column;
+            }
+
+            #map-canvas {
+                order: 1;
+                flex-shrink: 0;
+            }
+
+            #summary-data {
+                order: 2;
+            }
+        }
     </style>
 
     <!-- Leaflet CSS & JS -->
@@ -151,6 +179,7 @@
     
     <!-- jQuery -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="config.js"></script>
 </head>
 <body>
     <!-- Fixed Navbar -->
@@ -213,6 +242,7 @@
 
     <script type="text/javascript">
         function logOut() {
+            localStorage.removeItem("token");
             window.location.href = "index.html";
         }
 
@@ -306,7 +336,7 @@
         function getGasStationsData(id) {
             // Define the AJAX call to fetch the gas station data from the server
             jQuery.ajax({
-                url: 'https://gas-station-maps-production.up.railway.app/gasstations/prices/' + id,
+                url: API + '/gasstations/prices/' + id,
                 dataType: 'json',
                 success: function(response) {
                     // Clear existing markers
@@ -315,7 +345,7 @@
                     // Loop through the gas stations and add markers to the map
                     if (response.length > 0) {
                         for (var i = 0; i < response.length; i++) {
-                            var gasStation = response[i];
+                            let gasStation = response[i]; // let, or every popup asks for the prices of the last station
                             var latLng = [gasStation.gasStationLat, gasStation.gasStationLong];
                             var iconUrl = iconUrls.Default;
 
@@ -359,8 +389,8 @@
                                 '<b>' + gasStation.gasStationOwner + '</b><br>' + gasStation.ddNormalName +
                                 '<br>' +
                                 '<b>' + gasStation.fuelName + ': ' + gasStation.fuelPrice +
-                                '<br>Last updated: ' + gasStation.dateUpdated +
-                                '<br>Is premium: ' + gasStation.isPremium + '</b>';
+                                '<br>Τελευταία ενημέρωση: ' + gasStation.dateUpdated +
+                                '<br>Είναι premium: ' + (gasStation.isPremium == 0 ? 'όχι' : 'ναι') + '</b>';
 
                             // Create marker with custom icon
                             var marker = L.marker(latLng, {
@@ -372,7 +402,7 @@
                             marker.on('popupopen', function() {
                                 var marker = this;
                                 $.ajax({
-                                    url: 'https://gas-station-maps-production.up.railway.app/gasstations/' + gasStation.gasStationID + '/prices?_=' + new Date().getTime(),
+                                    url: API + '/gasstations/' + gasStation.gasStationID + '/prices?_=' + new Date().getTime(),
                                     type: 'GET',
                                     success: function(data) {
                                         var priceListHtml = '<h6>Τιμές:</h6><ul>';
@@ -400,7 +430,7 @@
 
             // Fetch price summary
             $.ajax({
-                url: 'https://gas-station-maps-production.up.railway.app/prices-summary/' + id, 
+                url: API + '/prices-summary/' + id, 
                 dataType: 'json',
                 success: function (data) {
                     // Update the content of the DOM elements with the results

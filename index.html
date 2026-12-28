@@ -250,6 +250,34 @@
             font-weight: bold;
             margin-right: 8px;
         }
+
+        /* On a phone the numbers come under the map instead of next to it */
+        @media (max-width: 767px) {
+            #map-canvas {
+                width: 100%;
+                height: 65%;
+            }
+
+            #summary-data {
+                width: 100%;
+                height: auto;
+                margin-top: 0;
+            }
+
+            body {
+                display: flex;
+                flex-direction: column;
+            }
+
+            #map-canvas {
+                order: 1;
+                flex-shrink: 0;
+            }
+
+            #summary-data {
+                order: 2;
+            }
+        }
     </style>
 
     <!-- Leaflet CSS & JS -->
@@ -267,6 +295,7 @@
     
     <!-- jQuery -->
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="config.js"></script>
 </head>
 <body>
     <!-- Fixed Navbar -->
@@ -333,14 +362,15 @@
 
                     <h6 class="fw-bold mt-4">🛠️ Technologies Used</h6>
                     <div>
-                        <span class="tech-badge">PHP</span>
-                        <span class="tech-badge">Slim Framework</span>
-                        <span class="tech-badge">MySQL</span>
+                        <span class="tech-badge">REST API</span>
+                        <span class="tech-badge">Cloudflare Workers</span>
+                        <span class="tech-badge">SQLite (D1)</span>
+                        <span class="tech-badge">PHP + Slim (first version)</span>
                         <span class="tech-badge">JavaScript</span>
                         <span class="tech-badge">jQuery</span>
                         <span class="tech-badge">Leaflet.js</span>
                         <span class="tech-badge">Bootstrap 5</span>
-                        <span class="tech-badge">Firebase JWT</span>
+                        <span class="tech-badge">JWT</span>
                     </div>
 
                     <h6 class="fw-bold mt-4">✨ Key Features</h6>
@@ -356,7 +386,7 @@
                     </ul>
 
                     <h6 class="fw-bold mt-4">🏗️ Architecture</h6>
-                    <p>The application follows a client-server architecture with a PHP Slim Framework backend providing RESTful endpoints, MySQL for data persistence, and a responsive frontend built with vanilla JavaScript and modern libraries. Authentication is handled via JWT tokens for secure session management.</p>
+                    <p>The application follows a client-server architecture with a REST API on Cloudflare Workers (first written in PHP with the Slim Framework), an SQL database for data persistence, and a responsive frontend built with vanilla JavaScript and modern libraries. Authentication is handled via JWT tokens for secure session management.</p>
 
                     <h6 class="fw-bold mt-4">🔐 Demo Accounts</h6>
                     <p class="mb-1"><strong>Gas Station Owners:</strong> user1 - user158 (e.g., username: <code>user102</code>, password: <code>pass102</code>)</p>
@@ -396,7 +426,7 @@
             $('#login-form').submit(function(e) {
                 e.preventDefault();
                 $.ajax({
-                    url: 'https://gas-station-maps-production.up.railway.app/login',
+                    url: API + '/login',
                     type: 'POST',
                     dataType: 'json',
                     data: $('#login-form').serialize(),
@@ -410,7 +440,7 @@
                     },
                     error: function(xhr, status, error) {
                         console.log("AJAX call failed!");
-                        alert(xhr.responseJSON.message);
+                        alert(errorMessage(xhr));
                     }
                 });
             });
@@ -481,7 +511,7 @@
         function getGasStationsData(id) {
             // Define the AJAX call to fetch the gas station data from the server
             jQuery.ajax({
-                url: 'https://gas-station-maps-production.up.railway.app/gasstations/prices/' + id,
+                url: API + '/gasstations/prices/' + id,
                 dataType: 'json',
                 success: function(response) {
                     // Clear existing markers
@@ -490,7 +520,7 @@
                     // Loop through the gas stations and add markers to the map
                     if (response.length > 0) {
                         for (var i = 0; i < response.length; i++) {
-                            var gasStation = response[i];
+                            let gasStation = response[i]; // let, or every popup asks for the prices of the last station
                             var latLng = [gasStation.gasStationLat, gasStation.gasStationLong];
                             var iconUrl = iconUrls.Default;
 
@@ -547,7 +577,7 @@
                             marker.on('popupopen', function() {
                                 var marker = this;
                                 $.ajax({
-                                    url: 'https://gas-station-maps-production.up.railway.app/gasstations/' + gasStation.gasStationID + '/prices?_=' + new Date().getTime(),
+                                    url: API + '/gasstations/' + gasStation.gasStationID + '/prices?_=' + new Date().getTime(),
                                     type: 'GET',
                                     success: function(data) {
                                         var priceListHtml = '<h6>Τιμές:</h6><ul>';
@@ -575,7 +605,7 @@
 
             // Fetch price summary
             $.ajax({
-                url: 'https://gas-station-maps-production.up.railway.app/prices-summary/' + id, 
+                url: API + '/prices-summary/' + id, 
                 dataType: 'json',
                 success: function (data) {
                     // Update the content of the DOM elements with the results

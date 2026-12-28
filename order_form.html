@@ -135,11 +135,12 @@
 	</form>
 
 	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+	<script src="config.js"></script>
 	<script>
 		$(document).ready(function() {
 			// Get the list of gas stations
 			$.ajax({
-				url: "https://gas-station-maps-production.up.railway.app/gasstations",
+				url: API + "/gasstations",
 				type: "GET",
 				dataType: "json",
 				success: function(result){
@@ -156,7 +157,7 @@
 			$("#gasStationID").change(function() {
 				var gasStationID = $(this).val();
 				$.ajax({
-					url: "https://gas-station-maps-production.up.railway.app/gasstations/" + gasStationID + "/prices",
+					url: API + "/gasstations/" + gasStationID + "/prices",
 					type: "GET",
 					dataType: "json",
 					success: function(result) {
@@ -189,7 +190,7 @@
 
 				// Send an AJAX request to the REST API endpoint
 				$.ajax({
-					url: "https://gas-station-maps-production.up.railway.app/orders",
+					url: API + "/orders",
 					method: "POST",
 					data: JSON.stringify(data),
 					dataType: "json",
@@ -201,7 +202,7 @@
 					},
 					error: function(xhr, status, error) {
 						// If there was an error, display the error message to the user
-						var error = JSON.parse(xhr.responseText).message;
+						var error = errorMessage(xhr);
 						$("#error-message").html('<i class="fas fa-exclamation-circle"></i> Error: ' + error);
 						$("#success-message").html("");
 					}
