@@ -82,6 +82,7 @@
     }
   </style>
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="config.js"></script>
   <script type="text/javascript">
     // Add a click event listener to the delete button
     $(document).on("click", ".delete-button", function() {
@@ -89,7 +90,7 @@
 
       // Call the PHP script to delete the order
       $.ajax({
-        url: "https://gas-station-maps-production.up.railway.app/orders/" + orderId,
+        url: API + "/orders/" + orderId,
         type: "DELETE",
         dataType: "json",
         success: function(result) {
@@ -98,7 +99,7 @@
         },
         error: function(jqXHR, textStatus, errorThrown) {
           // Handle the error here
-          console.log("Error deleting order: " + textStatus + ", " + errorThrown);
+          alert(errorMessage(jqXHR));
         }
       });
     });
@@ -111,7 +112,7 @@
 
       // Call the PHP script to fetch the gasStationID
       $.ajax({
-        url: "https://gas-station-maps-production.up.railway.app/gasstation/" + username,
+        url: API + "/gasstation/" + username,
         type: "GET",
         dataType: "json",
         success: function(result) {
@@ -119,7 +120,7 @@
 
           // Call the PHP script to fetch the orders
           $.ajax({
-            url: "https://gas-station-maps-production.up.railway.app/orders/" + gasStationID,
+            url: API + "/orders/" + gasStationID,
             type: "GET",
             dataType: "json",
             success: function(result) {
