@@ -1,0 +1,14 @@
+{
+  "name": "gas-station-maps-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "data": "node make-data.js",
+    "dev": "npm run data && wrangler d1 execute gas-station-maps --local --file data.sql --yes && wrangler dev --port 8787",
+    "fill": "npm run data && wrangler d1 execute gas-station-maps --remote --file data.sql",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

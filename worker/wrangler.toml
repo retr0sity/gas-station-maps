@@ -1,0 +1,10 @@
+# Settings for Cloudflare. How to put the API online: see README.md in this folder.
+name = "gas-station-maps"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "gas-station-maps"
+# "npx wrangler d1 create gas-station-maps" shows the real id. It is not a secret.
+database_id = "00000000-0000-0000-0000-000000000000"
