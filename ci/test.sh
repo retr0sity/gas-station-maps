@@ -1,5 +1,5 @@
 #!/bin/bash
-# Fills an empty test database with the sample data, starts the API and tests it. Same as on GitHub.
+# Fills an empty test database with the sample data, starts the PHP version of the API and tests it. Same as on GitHub.
 # Needs php, composer, node, and a MySQL or MariaDB server on this computer that allows root without a password.
 # It throws away the database "gas_station_test" at the start; other databases are not touched.
 set -e
@@ -16,4 +16,4 @@ done
 php -S 127.0.0.1:8080 -t restApi/restApi/public > /tmp/api.log 2>&1 &
 trap "kill $!" EXIT
 for i in $(seq 50); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 0.1; done
-API=http://127.0.0.1:8080 node --test tests/api.test.js || { tail -20 /tmp/api.log; exit 1; }
+API=http://127.0.0.1:8080 API_KIND=php node --test tests/api.test.js || { tail -20 /tmp/api.log; exit 1; }

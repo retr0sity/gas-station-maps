@@ -26,6 +26,7 @@ This project is designed to provide a simple RESTful API for managing gas statio
 - **Database:** MySQL
 - **Tools:** Postman for API testing, Git for version control
 - **Google Maps API key:** Refer to a tutorial for that.
+- **Online version:** the same API for Cloudflare Workers, see [worker](worker/README.md)
 
 ## Getting Started
 
