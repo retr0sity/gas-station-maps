@@ -7,4 +7,4 @@ compatibility_date = "2026-12-01"
 binding = "DB"
 database_name = "gas-station-maps"
 # "npx wrangler d1 create gas-station-maps" shows the real id. It is not a secret.
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "1aa4943b-6fbb-4869-a68f-ad5bf89a815f"
