@@ -20,14 +20,15 @@
 <script src="config.js" defer></script>
 <script src="map.js" defer></script>
 <script src="login.js" defer></script>
+<script src="https://retr0sity.github.io/stats.js" defer></script>
 </head>
 <body class="map">
 <header class="top">
   <h1>Πρατήρια Maps</h1>
-  <button data-open="about" lang="en">About</button>
-  <button class="main" data-open="login">Σύνδεση</button>
+  <button data-stat="About" data-open="about" lang="en">About</button>
+  <button data-stat="Open the login" class="main" data-open="login">Σύνδεση</button>
 </header>
-<div class="fuels" role="group" aria-label="Καύσιμο"></div>
+<div data-stat="Choose a fuel" class="fuels" role="group" aria-label="Καύσιμο"></div>
 <main class="side">
   <div class="summary">
     <dl>
@@ -37,7 +38,7 @@
     </dl>
     <p><span id="gasStationsCount">–</span> πρατήρια, από το φθηνότερο. Ευρώ ανά λίτρο. Τα δεδομένα είναι για εξάσκηση και οι τιμές παλιές.</p>
   </div>
-  <ol id="stations"><li class="message">Φόρτωση…</li></ol>
+  <ol data-stat="Open a station" id="stations"><li class="message">Φόρτωση…</li></ol>
 </main>
 <div id="map-canvas"></div>
 
@@ -47,10 +48,10 @@
     <label>Όνομα χρήστη <input id="username" name="username" autocomplete="username" required></label>
     <label>Κωδικός <input type="password" id="password" name="password" autocomplete="current-password" required></label>
     <p class="error" id="login-error" role="alert"></p>
-    <div class="actions" style="margin:0"><button class="main">Σύνδεση</button><button type="button" data-close>Άκυρο</button></div>
+    <div class="actions" style="margin:0"><button data-stat="Log in" class="main">Σύνδεση</button><button type="button" data-close>Άκυρο</button></div>
   </form>
   <h3>Δοκιμαστικοί λογαριασμοί</h3>
-  <div class="actions" style="margin-top:8px"><button data-demo="159">Πελάτης</button><button data-demo="102">Ιδιοκτήτης πρατηρίου</button></div>
+  <div class="actions" style="margin-top:8px"><button data-stat="Test account: customer" data-demo="159">Πελάτης</button><button data-stat="Test account: owner" data-demo="102">Ιδιοκτήτης πρατηρίου</button></div>
 </dialog>
 
 <dialog id="about" lang="en" aria-labelledby="about-title">
@@ -61,7 +62,7 @@
   <p>Press <b lang="el">Σύνδεση</b> and choose a test account. A customer (<b lang="el">Πελάτης</b>) can order fuel. The owner of a station (<b lang="el">Ιδιοκτήτης πρατηρίου</b>) can change its prices and see its orders.</p>
   <h3>The data</h3>
   <p>The stations and prices are sample data, and most prices are years old. Please do not type in anything personal.</p>
-  <div class="actions"><button class="main" data-close>Close</button><a class="button" href="https://github.com/retr0sity/gas-station-maps">Code on GitHub</a></div>
+  <div class="actions"><button class="main" data-close>Close</button><a class="button" href="https://github.com/retr0sity/gas-station-maps">Code on GitHub</a><a class="button" href="https://retr0sity.github.io/privacy/">Privacy</a></div>
 </dialog>
 </body>
 </html>

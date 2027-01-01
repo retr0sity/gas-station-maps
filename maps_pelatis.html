@@ -19,15 +19,16 @@
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js" defer></script>
 <script src="config.js" defer></script>
 <script src="map.js" defer></script>
+<script src="https://retr0sity.github.io/stats.js" defer></script>
 </head>
 <body class="map">
 <header class="top">
   <h1>Πρατήρια Maps</h1>
   <a class="button main" data-page="order_form.html" href="order_form.html">Παραγγελία</a>
   <span class="user">Συνδεδεμένος/η ως <b id="loggedInUsername"></b></span>
-  <button onclick="logOut()">Αποσύνδεση</button>
+  <button data-stat="Log out" onclick="logOut()">Αποσύνδεση</button>
 </header>
-<div class="fuels" role="group" aria-label="Καύσιμο"></div>
+<div data-stat="Choose a fuel" class="fuels" role="group" aria-label="Καύσιμο"></div>
 <main class="side">
   <div class="summary">
     <dl>
@@ -37,7 +38,7 @@
     </dl>
     <p><span id="gasStationsCount">–</span> πρατήρια, από το φθηνότερο. Ευρώ ανά λίτρο. Τα δεδομένα είναι για εξάσκηση και οι τιμές παλιές.</p>
   </div>
-  <ol id="stations"><li class="message">Φόρτωση…</li></ol>
+  <ol data-stat="Open a station" id="stations"><li class="message">Φόρτωση…</li></ol>
 </main>
 <div id="map-canvas"></div>
 
